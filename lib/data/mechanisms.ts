@@ -1,0 +1,148 @@
+import { CancerMechanism } from "../types";
+
+export const mechanisms: CancerMechanism[] = [
+  {
+    id: "apoptosis-evasion",
+    name: "세포사멸 회피",
+    nameEn: "Apoptosis Evasion",
+    category: "hallmark",
+    description:
+      "암세포가 프로그램된 세포사멸(아포토시스)을 회피하여 비정상적으로 생존하는 기전입니다. Bcl-2 과발현, p53 불활성화, 카스파제 억제 등이 관여합니다.",
+    pathways: ["Bcl-2/Bax", "Caspase cascade", "p53/MDM2", "TRAIL/DR4/DR5", "Survivin"],
+    relatedMechanisms: ["p53-mutation", "sustained-proliferation"],
+    cancerTypes: ["breast-cancer", "lung-cancer", "colorectal-cancer", "leukemia"],
+    keywords: ["세포사멸", "아포토시스", "apoptosis", "Bcl-2", "카스파제", "caspase", "세포자멸사", "프로그램 세포사"],
+  },
+  {
+    id: "angiogenesis",
+    name: "혈관신생",
+    nameEn: "Angiogenesis",
+    category: "hallmark",
+    description:
+      "종양이 새로운 혈관을 형성하여 산소와 영양분을 공급받는 과정입니다. VEGF, FGF 등의 성장인자가 핵심적으로 관여합니다.",
+    pathways: ["VEGF/VEGFR", "FGF/FGFR", "HIF-1α", "Angiopoietin/Tie2", "MMP"],
+    relatedMechanisms: ["metastasis-invasion", "chronic-inflammation"],
+    cancerTypes: ["lung-cancer", "colorectal-cancer", "liver-cancer", "brain-cancer"],
+    keywords: ["혈관신생", "혈관생성", "angiogenesis", "VEGF", "혈관", "신생혈관", "HIF"],
+  },
+  {
+    id: "immune-evasion",
+    name: "면역 회피",
+    nameEn: "Immune Evasion",
+    category: "hallmark",
+    description:
+      "암세포가 면역 감시 체계를 회피하여 면역세포의 공격으로부터 벗어나는 기전입니다. PD-L1 발현, 면역억제 사이토카인 분비, 조절 T세포 유도 등이 포함됩니다.",
+    pathways: ["PD-1/PD-L1", "CTLA-4", "TGF-β", "IDO", "Treg induction"],
+    relatedMechanisms: ["chronic-inflammation", "nf-kb-activation"],
+    cancerTypes: ["lung-cancer", "breast-cancer", "gastric-cancer", "liver-cancer"],
+    keywords: ["면역회피", "면역도피", "immune evasion", "PD-L1", "면역관문", "면역억제", "T세포", "NK세포"],
+  },
+  {
+    id: "sustained-proliferation",
+    name: "지속적 증식 신호",
+    nameEn: "Sustained Proliferative Signaling",
+    category: "hallmark",
+    description:
+      "암세포가 성장 신호를 스스로 생산하거나 성장인자 수용체를 과발현하여 끊임없이 증식하는 기전입니다. EGFR, HER2, RAS/RAF/MEK/ERK 경로가 핵심입니다.",
+    pathways: ["EGFR/HER2", "RAS/RAF/MEK/ERK", "PI3K/AKT/mTOR", "Wnt/β-catenin", "JAK/STAT"],
+    relatedMechanisms: ["apoptosis-evasion", "metabolism-reprogramming"],
+    cancerTypes: ["breast-cancer", "lung-cancer", "colorectal-cancer", "pancreatic-cancer"],
+    keywords: ["증식", "성장신호", "proliferation", "EGFR", "HER2", "RAS", "mTOR", "세포증식", "세포분열"],
+  },
+  {
+    id: "metastasis-invasion",
+    name: "전이 및 침윤",
+    nameEn: "Metastasis and Invasion",
+    category: "hallmark",
+    description:
+      "암세포가 원발 부위에서 이탈하여 혈관/림프관을 통해 다른 장기로 이동하는 과정입니다. EMT(상피-중간엽 전환), MMP 분비, 세포접착분자 변화가 관여합니다.",
+    pathways: ["EMT (Snail/Slug/Twist)", "MMP-2/MMP-9", "E-cadherin loss", "CXCR4/SDF-1", "uPA/uPAR"],
+    relatedMechanisms: ["angiogenesis", "chronic-inflammation"],
+    cancerTypes: ["breast-cancer", "lung-cancer", "pancreatic-cancer", "gastric-cancer"],
+    keywords: ["전이", "침윤", "metastasis", "invasion", "EMT", "MMP", "세포이동", "전이성"],
+  },
+  {
+    id: "chronic-inflammation",
+    name: "만성 염증",
+    nameEn: "Chronic Inflammation",
+    category: "microenvironment",
+    description:
+      "종양 미세환경에서 지속되는 만성 염증이 암의 발생, 진행, 전이를 촉진합니다. COX-2, IL-6, TNF-α 등의 염증 매개체가 핵심적으로 관여합니다.",
+    pathways: ["COX-2/PGE2", "IL-6/STAT3", "TNF-α/NF-κB", "iNOS/NO", "IL-1β/Inflammasome"],
+    relatedMechanisms: ["nf-kb-activation", "immune-evasion", "angiogenesis"],
+    cancerTypes: ["colorectal-cancer", "gastric-cancer", "liver-cancer", "pancreatic-cancer"],
+    keywords: ["염증", "만성염증", "inflammation", "COX-2", "IL-6", "TNF", "항염", "사이토카인"],
+  },
+  {
+    id: "dna-repair-deficiency",
+    name: "DNA 수복 결함",
+    nameEn: "DNA Repair Deficiency",
+    category: "hallmark",
+    description:
+      "DNA 손상 수복 기전의 결함으로 인해 돌연변이가 축적되어 암이 발생하고 진행됩니다. BRCA1/2, ATM, MMR 유전자 결함이 대표적입니다.",
+    pathways: ["BRCA1/BRCA2", "ATM/ATR", "MMR (MLH1/MSH2)", "PARP", "Homologous Recombination"],
+    relatedMechanisms: ["p53-mutation", "epigenetic-alteration"],
+    cancerTypes: ["breast-cancer", "ovarian-cancer", "colorectal-cancer", "prostate-cancer"],
+    keywords: ["DNA수복", "DNA복구", "DNA repair", "BRCA", "돌연변이", "유전체불안정", "MMR"],
+  },
+  {
+    id: "epigenetic-alteration",
+    name: "후성유전적 변화",
+    nameEn: "Epigenetic Alteration",
+    category: "epigenetic",
+    description:
+      "DNA 메틸화, 히스톤 변형, miRNA 조절 등 후성유전적 변화가 종양억제유전자 침묵 및 암유전자 활성화를 유발합니다.",
+    pathways: ["DNMT (DNA methylation)", "HDAC (histone deacetylation)", "EZH2", "miRNA", "HAT"],
+    relatedMechanisms: ["dna-repair-deficiency", "apoptosis-evasion"],
+    cancerTypes: ["leukemia", "colorectal-cancer", "breast-cancer", "lung-cancer"],
+    keywords: ["후성유전", "메틸화", "epigenetic", "HDAC", "히스톤", "miRNA", "DNA메틸화"],
+  },
+  {
+    id: "metabolism-reprogramming",
+    name: "대사 재프로그래밍",
+    nameEn: "Metabolic Reprogramming",
+    category: "metabolism",
+    description:
+      "암세포가 에너지 대사를 변경하여 빠른 성장에 필요한 에너지와 생합성 전구체를 확보합니다. 와버그 효과(호기성 해당과정), 글루타민 의존성이 대표적입니다.",
+    pathways: ["Warburg effect", "HIF-1α/GLUT1", "Glutaminolysis", "AMPK/mTOR", "Fatty acid synthesis"],
+    relatedMechanisms: ["sustained-proliferation", "oxidative-stress"],
+    cancerTypes: ["pancreatic-cancer", "brain-cancer", "lung-cancer", "liver-cancer"],
+    keywords: ["대사", "와버그", "metabolism", "해당과정", "글루타민", "AMPK", "대사재프로그래밍", "Warburg"],
+  },
+  {
+    id: "p53-mutation",
+    name: "p53 돌연변이",
+    nameEn: "p53 Mutation",
+    category: "signaling",
+    description:
+      "종양억제 유전자 TP53의 돌연변이로 세포주기 정지, DNA 수복, 세포사멸 유도 기능이 상실됩니다. 전체 암의 약 50%에서 발견되는 가장 흔한 유전자 변이입니다.",
+    pathways: ["p53/MDM2", "p21/Rb", "BAX/PUMA", "GADD45", "14-3-3σ"],
+    relatedMechanisms: ["apoptosis-evasion", "dna-repair-deficiency"],
+    cancerTypes: ["lung-cancer", "colorectal-cancer", "ovarian-cancer", "pancreatic-cancer"],
+    keywords: ["p53", "TP53", "종양억제", "돌연변이", "p53변이", "MDM2", "세포주기"],
+  },
+  {
+    id: "nf-kb-activation",
+    name: "NF-κB 활성화",
+    nameEn: "NF-κB Activation",
+    category: "signaling",
+    description:
+      "전사인자 NF-κB의 과활성화가 항세포사멸, 염증, 증식, 전이 관련 유전자를 활성화하여 암 진행을 촉진합니다.",
+    pathways: ["IKK/IκB/NF-κB", "TNF-α/TNFR", "TLR/MyD88", "RANK/RANKL", "Canonical/Non-canonical NF-κB"],
+    relatedMechanisms: ["chronic-inflammation", "immune-evasion", "apoptosis-evasion"],
+    cancerTypes: ["breast-cancer", "lung-cancer", "leukemia", "liver-cancer"],
+    keywords: ["NF-κB", "NF-kB", "엔에프카파비", "IKK", "전사인자", "NF카파B"],
+  },
+  {
+    id: "oxidative-stress",
+    name: "산화 스트레스",
+    nameEn: "Oxidative Stress",
+    category: "microenvironment",
+    description:
+      "활성산소종(ROS)의 과잉 생산이 DNA 손상, 단백질 변성, 지질 과산화를 유발하여 암 발생을 촉진합니다. 반면 과도한 ROS는 암세포 사멸도 유도할 수 있습니다.",
+    pathways: ["Nrf2/ARE", "SOD/Catalase/GPx", "ROS/Mitochondria", "NOX", "Thioredoxin"],
+    relatedMechanisms: ["metabolism-reprogramming", "dna-repair-deficiency", "chronic-inflammation"],
+    cancerTypes: ["liver-cancer", "lung-cancer", "gastric-cancer", "colorectal-cancer"],
+    keywords: ["산화스트레스", "활성산소", "ROS", "항산화", "Nrf2", "산화", "프리라디칼", "oxidative"],
+  },
+];
